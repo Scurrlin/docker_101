@@ -15,16 +15,16 @@ export async function getTasks() {
 }
 
 export async function createTask(params: {
-  task: string;
+  title: string;
   description: string;
   status: string;
 }) {
   await dbConnect();
 
-  const { task, description, status } = params;
+  const { title, description, status } = params;
 
   try {
-    const newTask = await Task.create({ task, description, status });
+    const newTask = await Task.create({ title, description, status });
     return newTask;
   } catch (err) {
     console.log(err);
